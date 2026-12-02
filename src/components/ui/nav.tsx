@@ -1,4 +1,3 @@
-import { CASES } from "@/constants/cases";
 import {
   BorderSize,
   Colors,
@@ -13,10 +12,10 @@ import PulseView from "./pulse-view";
 const Nav = () => {
   const { t } = useTranslation();
 
-  const { viewCase, setViewCase, actualLevel } = useApp();
+  const { viewCase, setViewCase, cases, currentCaseId } = useApp();
   return (
     <View style={styles.container}>
-      {CASES.map((caseItem, i) => (
+      {cases.map((caseItem, i) => (
         <Pressable
           key={i}
           onPress={() => setViewCase(caseItem.id)}
@@ -33,9 +32,9 @@ const Nav = () => {
           <PulseView
             style={[
               styles.pulserContainer,
-              caseItem.id < actualLevel
+              caseItem.status === "validated"
                 ? styles.passedOP
-                : caseItem.id == actualLevel
+                : caseItem.id === currentCaseId
                   ? styles.actualOP
                   : styles.todoOP,
             ]}
@@ -43,9 +42,9 @@ const Nav = () => {
             <View
               style={[
                 styles.pulserContent,
-                caseItem.id < actualLevel
+                caseItem.status === "validated"
                   ? styles.passed
-                  : caseItem.id == actualLevel
+                  : caseItem.id === currentCaseId
                     ? styles.actual
                     : styles.todo,
               ]}

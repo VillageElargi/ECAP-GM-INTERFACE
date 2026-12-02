@@ -1,1 +1,90 @@
-{}
+{
+  "confirm_action": "Confirm the action",
+  "launch_grs": "Do you really want to launch the GRS?",
+  "launch_grs_dsc": "The GRS is currently on standby. As soon as you confirm this step, the GRS will start and it will not be possible to go back.",
+  "pending_grs": "GRS on standby",
+  "pending_grs_dsc": "The GRS is waiting to be launched. Once you start it remotely, the start-up sequence will begin and the players can start searching for cases.",
+  "starting_grs": "GRS starting up",
+  "starting_grs_dsc": "The GRS is starting up. All features will be available once the launch animations have finished.",
+  "case": "Case",
+  "actual_case": "Current case",
+  "validated": "Validated",
+  "waiting": "Waiting to be launched",
+  "steps": {
+    "searching": "Searching for the case",
+    "navigating": "Searching for the category",
+    "preventing": "Entering synchronisation codes :entered/:total",
+    "convincing": "The players must convince you",
+    "no_infos": "No information available",
+    "briefing": "Reading the introduction message",
+    "finished": "Game over"
+  },
+  "commands": {
+    "launch": "Launch :case",
+    "launch_dsc": "Launches or relaunches the selected case: the chronophone returns to Search mode",
+    "read": "Send message :case",
+    "read_dsc": "Sends the case's introduction message and switches the chronophone to GRS mode",
+    "navigate": "Incident page :case",
+    "navigate_dsc": "Switches the chronophone to Prevent mode",
+    "fill": "Fill in sync codes :case",
+    "fill_dsc": "Fills in the case's synchronisation codes",
+    "comunicate": "Convince communication :case",
+    "comunicate_dsc": "Fills in the case's codes, switches the chronophone to Convince mode and opens communication",
+    "validate": "Validate :case",
+    "validate_dsc": "Validates the case, even if steps remain, and switches the chronophone to Search mode. (CLIMAX: end-of-game mode)"
+  },
+  "actions": {
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "start_grs": "Start the GRS",
+    "fill": "Fill in",
+    "reset_game": "Reset the game",
+    "select_case": "Select a case to relaunch",
+    "open_comms": "Open communication",
+    "close_comms": "Close communication",
+    "unlock_finder": "Unlock ObjectsFinder"
+  },
+  "connecting_server": "Connecting to the server",
+  "connecting_server_dsc": "Waiting for the game state. No command is possible until the server responds.",
+  "connection_lost": "Connection to the server lost: showing the last known state, reconnecting.",
+  "reset_game": "Do you really want to reset the game?",
+  "reset_game_dsc": "Current progress will be erased and a new game will be ready to launch. This action cannot be undone. Cinder and Lights Out will also return to their home screen.",
+  "game_end": {
+    "finished": "Game over",
+    "finished_dsc": "All cases are validated. Relaunch a case, or reset the game for the next players."
+  },
+  "presence": {
+    "online": "Chronophone connected",
+    "offline": "Chronophone disconnected"
+  },
+  "errors": {
+    "DEFAULT": "The command was refused; the game state is unchanged.",
+    "OFFLINE": "Command not sent: connection to the server lost.",
+    "NOT_SYNCED": "Command not sent: game state still unknown.",
+    "TIMEOUT": "No response from the server: the screen shows the last confirmed state.",
+    "INVALID_STATE": "Command refused: not possible at this stage of the game.",
+    "STALE_CASE": "Command refused: this case is no longer the current case.",
+    "STALE_GAME": "Command refused: it concerns a previous game.",
+    "PERSISTENCE_FAILED": "The server could not save: the game state is unchanged.",
+    "NOOP": "Nothing to do: the game is already in this state."
+  },
+  "launch_case": "Do you really want to launch :case?",
+  "launch_case_dsc": "The chronophone returns to Search mode on this case. Its progress and that of the following cases will be erased.",
+  "server_outdated": "Server and application versions differ: restart the chronophone and reload this application. The connection will resume on its own.",
+  "voice": {
+    "closed": "Communication closed",
+    "connecting": "Connecting the voice channel...",
+    "connected": "Voice channel open",
+    "microphone_error": "Microphone unavailable: allow this application to access it",
+    "unsupported": "Voice channel unavailable in Expo Go: it will work in the compiled application",
+    "failed": "Voice channel interrupted, retrying...",
+    "waiting_game": "Communication open, waiting for the chronophone"
+  },
+  "skip_case": "Validate :case without finishing its steps?",
+  "skip_case_dsc": "The remaining steps will be skipped and the chronophone will move to the next case, or to the end of the game if this is the last one.",
+  "finder": {
+    "unlocked": "ObjectsFinder unlocked",
+    "unlock": "Unlock ObjectsFinder without waiting for Cinder?",
+    "unlock_dsc": "The map will appear right away on the ObjectsFinder tablet, even if not all Cinder matches have been found. It will stay open until the game is reset."
+  }
+}

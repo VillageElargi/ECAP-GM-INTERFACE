@@ -1,1 +1,90 @@
-{}
+{
+  "confirm_action": "Conferma l'azione",
+  "launch_grs": "Volete davvero avviare il GRS?",
+  "launch_grs_dsc": "Il GRS è attualmente in attesa. Appena confermerete questo passaggio, il GRS si avvierà e non sarà possibile tornare indietro.",
+  "pending_grs": "GRS in attesa",
+  "pending_grs_dsc": "Il GRS è in attesa di avvio. Appena lo avrete avviato a distanza, inizierà la sequenza di avvio e i giocatori potranno iniziare la ricerca dei casi.",
+  "starting_grs": "Avvio del GRS in corso",
+  "starting_grs_dsc": "Il GRS si sta avviando. Avrete accesso a tutte le funzioni al termine delle animazioni di avvio.",
+  "case": "Caso",
+  "actual_case": "Caso attuale",
+  "validated": "Convalidato",
+  "waiting": "In attesa di avvio",
+  "steps": {
+    "searching": "Ricerca del caso in corso",
+    "navigating": "Ricerca della categoria in corso",
+    "preventing": "Inserimento dei codici di sincronizzazione :entered/:total",
+    "convincing": "I giocatori devono convincervi",
+    "no_infos": "Nessuna informazione disponibile",
+    "briefing": "Lettura del messaggio introduttivo",
+    "finished": "Partita terminata"
+  },
+  "commands": {
+    "launch": "Avvio :case",
+    "launch_dsc": "Avvia o riavvia il caso selezionato: il cronofono torna in modalità Ricerca",
+    "read": "Invio messaggio :case",
+    "read_dsc": "Invia il messaggio introduttivo del caso e passa il cronofono in modalità GRS",
+    "navigate": "Pagina sinistro :case",
+    "navigate_dsc": "Passa il cronofono in modalità Prevenire",
+    "fill": "Inserimento codici sync :case",
+    "fill_dsc": "Inserisce i codici di sincronizzazione del caso",
+    "comunicate": "Comunicazione convincere :case",
+    "comunicate_dsc": "Inserisce i codici del caso, passa il cronofono in modalità Convincere e apre la comunicazione",
+    "validate": "Convalida :case",
+    "validate_dsc": "Convalida il caso, anche se restano passaggi da fare, e passa il cronofono in modalità Ricerca. (CLIMAX: modalità fine partita)"
+  },
+  "actions": {
+    "confirm": "Conferma",
+    "cancel": "Annulla",
+    "start_grs": "Avvia il GRS",
+    "fill": "Inserisci",
+    "reset_game": "Reimposta la partita",
+    "select_case": "Selezionate un caso da riavviare",
+    "open_comms": "Apri la comunicazione",
+    "close_comms": "Chiudi la comunicazione",
+    "unlock_finder": "Sblocca ObjectsFinder"
+  },
+  "connecting_server": "Connessione al server",
+  "connecting_server_dsc": "In attesa dello stato della partita. Nessun comando è possibile finché il server non risponde.",
+  "connection_lost": "Connessione al server persa: viene mostrato l'ultimo stato noto, riconnessione in corso.",
+  "reset_game": "Volete davvero reimpostare la partita?",
+  "reset_game_dsc": "I progressi attuali saranno cancellati e una nuova partita sarà pronta per l'avvio. Questa azione è irreversibile. Anche Cinder e Lights Out torneranno alla loro schermata iniziale.",
+  "game_end": {
+    "finished": "Partita terminata",
+    "finished_dsc": "Tutti i casi sono convalidati. Riavviate un caso o reimpostate la partita per i prossimi giocatori."
+  },
+  "presence": {
+    "online": "Cronofono connesso",
+    "offline": "Cronofono disconnesso"
+  },
+  "errors": {
+    "DEFAULT": "Il comando è stato rifiutato, lo stato della partita è invariato.",
+    "OFFLINE": "Comando non inviato: connessione al server persa.",
+    "NOT_SYNCED": "Comando non inviato: stato della partita ancora sconosciuto.",
+    "TIMEOUT": "Nessuna risposta dal server: lo schermo mostra l'ultimo stato confermato.",
+    "INVALID_STATE": "Comando rifiutato: non possibile in questa fase della partita.",
+    "STALE_CASE": "Comando rifiutato: questo caso non è più il caso in corso.",
+    "STALE_GAME": "Comando rifiutato: riguarda una partita precedente.",
+    "PERSISTENCE_FAILED": "Salvataggio impossibile sul server: lo stato della partita è invariato.",
+    "NOOP": "Niente da fare: la partita è già in questo stato."
+  },
+  "launch_case": "Volete davvero avviare :case?",
+  "launch_case_dsc": "Il cronofono torna in modalità Ricerca su questo caso. I progressi di questo caso e dei successivi saranno cancellati.",
+  "server_outdated": "Server e applicazione hanno versioni diverse: riavviate il cronofono e ricaricate questa applicazione. La connessione riprenderà da sola.",
+  "voice": {
+    "closed": "Comunicazione chiusa",
+    "connecting": "Connessione del canale vocale...",
+    "connected": "Canale vocale aperto",
+    "microphone_error": "Microfono non disponibile: autorizzate l'accesso a questa applicazione",
+    "unsupported": "Canale vocale non disponibile in Expo Go: funzionerà nell'applicazione compilata",
+    "failed": "Canale vocale interrotto, nuovo tentativo...",
+    "waiting_game": "Comunicazione aperta, in attesa del cronofono"
+  },
+  "skip_case": "Convalidare :case senza terminare i suoi passaggi?",
+  "skip_case_dsc": "I passaggi rimanenti saranno saltati e il cronofono passerà al caso successivo o, se è l'ultimo, alla fine della partita.",
+  "finder": {
+    "unlocked": "ObjectsFinder sbloccato",
+    "unlock": "Sbloccare ObjectsFinder senza aspettare Cinder?",
+    "unlock_dsc": "La mappa apparirà subito sul tablet ObjectsFinder, anche se non tutti i match di Cinder sono stati trovati. Resterà aperta fino al reset della partita."
+  }
+}

@@ -5,19 +5,23 @@ interface ButtonProps {
   title: string;
   type?: "primary" | "danger";
   filled?: boolean;
+  disabled?: boolean;
   onPress: () => void;
 }
 const Button = ({
   title,
   type = "primary",
   filled = true,
+  disabled = false,
   onPress,
 }: ButtonProps) => {
   return (
     <Pressable
+      disabled={disabled}
       style={[
         styles.button,
         styles[`${type}_${filled ? "filled" : "unfilled"}`],
+        disabled && { opacity: 0.5 },
       ]}
       onPress={onPress}
     >

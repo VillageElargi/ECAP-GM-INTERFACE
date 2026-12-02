@@ -1,21 +1,49 @@
 import { createContext } from "react";
 
+import type { CommandType, Language, Presence } from "../lib/game-client";
+import type { VoiceStatus } from "../lib/voice-channel";
 import type { Case, GameStatus } from "../interfaces";
 
 export type AppContextValue = {
-  actualLevel: number;
-  setActualLevel: React.Dispatch<React.SetStateAction<number>>;
-
-  incrementLevel: () => void;
+  language: Language | null;
+  setLanguage: (language: Language) => void;
 
   status: GameStatus;
-  setStatus: React.Dispatch<React.SetStateAction<GameStatus>>;
-
   cases: Case[];
-  setCases: React.Dispatch<React.SetStateAction<Case[]>>;
+  currentCaseId: number | null;
 
   viewCase: number;
-  setViewCase: React.Dispatch<React.SetStateAction<number>>;
+  setViewCase: (caseId: number) => void;
+
+  connected: boolean;
+  synced: boolean;
+  presence: Presence;
+  serverOutdated: boolean;
+
+  commsOpen: boolean;
+  voiceStatus: VoiceStatus;
+  openComms: () => void;
+  closeComms: () => void;
+
+  // Tous les matchs de Cinder trouvés : ObjectsFinder est déverrouillé.
+  cinderSolved: boolean;
+  unlockObjectsFinder: () => void;
+
+  pendingCommand: CommandType | null;
+  commandError: string | null;
+  isCommandAvailable: (type: CommandType) => boolean;
+
+  startGame: () => void;
+  resetGame: () => void;
+  launchCase: (caseId: number) => void;
+  sendCaseCommand: (type: CaseCommand) => void;
+  fillCode: (code: string) => void;
 };
+
+export type CaseCommand =
+  | "case.read"
+  | "case.forcePrevention"
+  | "case.convince"
+  | "case.validate";
 
 export const AppContext = createContext<AppContextValue | undefined>(undefined);

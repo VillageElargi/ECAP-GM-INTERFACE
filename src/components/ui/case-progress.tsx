@@ -1,4 +1,3 @@
-import { CASES } from "@/constants/cases";
 import { Colors, Spacing } from "@/constants/theme";
 import { useApp } from "@/context/useApp";
 import { useTranslation } from "react-i18next";
@@ -6,30 +5,34 @@ import { StyleSheet, Text } from "react-native";
 
 const CaseProgress = () => {
   const { t } = useTranslation();
-  const { actualLevel, status, cases } = useApp();
+  const { currentCaseId, status, cases } = useApp();
 
-  const currentCase = cases.find(
-    (caseItem: (typeof CASES)[number]) => caseItem.id === actualLevel,
-  );
+  const currentCase = cases.find((caseItem) => caseItem.id === currentCaseId);
 
-  const entered =
-    currentCase?.syncCodes.filter((code) => code.entered).length ?? 0;
+  const syncCodes = currentCase?.syncCodes ?? [];
 
-  const total = currentCase?.syncCodes.length ?? 0;
+  const entered = syncCodes.filter((code) => code.entered).length;
+  const total = syncCodes.length;
 
-  if (status === "searching" || status === "navigating")
-    return <Text style={styles.step}>{t(`steps.${status}`)}</Text>;
-  if (status == "preventing" && entered < total)
+  if (status === "preventing") {
     return (
       <Text style={styles.step}>
         {t("steps.preventing")
           .replace(":entered", String(entered))
-          .replace(":total", String(currentCase?.syncCodes.length))}
+          .replace(":total", String(total))}
       </Text>
     );
+  }
 
-  if (status == "preventing" && entered == total)
-    return <Text style={styles.step}>{t("steps.convincing")}</Text>;
+  if (
+    status === "searching" ||
+    status === "briefing" ||
+    status === "navigating" ||
+    status === "convincing" ||
+    status === "finished"
+  ) {
+    return <Text style={styles.step}>{t(`steps.${status}`)}</Text>;
+  }
 
   return <Text style={styles.step}>{t("steps.no_infos")}</Text>;
 };

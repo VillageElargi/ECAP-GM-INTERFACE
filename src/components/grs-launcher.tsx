@@ -11,17 +11,11 @@ import PulseView from "./ui/pulse-view";
 const GRSLauncher = () => {
   const [modalOpen, setModalOpen] = useState(false);
 
-  const { setStatus, setActualLevel, setViewCase } = useApp();
+  const { startGame, isCommandAvailable } = useApp();
 
   const launch = () => {
-    setStatus("loading");
-
-    setTimeout(() => {
-      setStatus("searching");
-
-      setViewCase(1);
-      setActualLevel(1);
-    }, 1000);
+    setModalOpen(false);
+    startGame();
   };
 
   const { t } = useTranslation();
@@ -61,6 +55,7 @@ const GRSLauncher = () => {
         <Text style={styles.text}>{t("pending_grs_dsc")}</Text>
         <Button
           title={t("actions.start_grs")}
+          disabled={!isCommandAvailable("game.start")}
           onPress={() => setModalOpen(true)}
         ></Button>
       </View>

@@ -1,4 +1,3 @@
-import { CASES } from "@/constants/cases";
 import { STEPS } from "@/constants/steps";
 import {
   BorderSize,
@@ -15,44 +14,40 @@ import AnimatedProgressBar from "./progress-bar";
 
 const CaseCard = () => {
   const { t } = useTranslation();
-  const { actualLevel, setActualLevel, cases, status } = useApp();
+  const { currentCaseId, cases, status } = useApp();
 
   const [steps, setSteps] = useState<string[]>([]);
 
-  const currentCase = cases.find(
-    (caseItem: (typeof CASES)[number]) => caseItem.id === actualLevel,
-  );
+  const currentCase = cases.find((caseItem) => caseItem.id === currentCaseId);
 
   useEffect(() => {
     const caseSteps = [...STEPS];
 
-    if (currentCase) {
-      currentCase.syncCodes.forEach((code) => {
-        caseSteps.push(code.code);
-      });
-    }
+    currentCase?.syncCodes.forEach((code) => {
+      caseSteps.push(code.code);
+    });
 
     setSteps(caseSteps);
-  }, [actualLevel]);
+  }, [currentCase]);
 
   const countStep = () => {
     let step = 0;
+
     switch (status) {
-      case "navigating": {
-        step++;
+      case "navigating":
+        step = 1;
         break;
-      }
-      case "preventing": {
-        step += 2;
+      case "preventing":
+      case "convincing":
+        step = 2;
         break;
-      }
-      default: {
-      }
+      default:
+        step = 0;
     }
 
-    currentCase?.syncCodes.map((code) => {
-      if (code.entered) step++;
-    });
+    const syncCodes = currentCase?.syncCodes ?? [];
+
+    step += syncCodes.filter((code) => code.entered).length;
 
     return step;
   };
@@ -74,7 +69,9 @@ const CaseCard = () => {
       ) : (
         <>
           <Text style={styles.actual}>{t("actual_case")}</Text>
-          <Text style={styles.case}>{t("waiting")}</Text>
+          <Text style={styles.case}>
+            {status === "finished" ? t("game_end.finished") : t("waiting")}
+          </Text>
           <CaseProgress />
           <AnimatedProgressBar currentStep={0} totalSteps={0} />
         </>

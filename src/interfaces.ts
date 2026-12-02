@@ -1,16 +1,6 @@
-export interface Case {
-  id: number;
-  name: string;
-  date: Date;
-  path: string[];
-  syncCodes: { code: string; solutionId: number; entered: boolean }[];
-}
+import type { GameCase, GamePhase } from "./lib/game-client";
 
-export type GameStatus =
-  | "welcome"
-  | "waiting"
-  | "loading"
-  | "searching"
-  | "navigating"
-  | "preventing"
-  | "finished";
+export type Case = GameCase;
+
+// "connecting" est local : l'état de la partie n'a pas encore été reçu du serveur.
+export type GameStatus = GamePhase | "connecting";

@@ -1,30 +1,152 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { useTranslation } from "react-i18next";
 
-import { CASES } from "@/constants/cases";
-import type { Case, GameStatus } from "../interfaces";
+import type { GameStatus } from "../interfaces";
+import {
+  GameClient,
+  type CommandPayloads,
+  type CommandType,
+  type Language,
+} from "../lib/game-client";
+import { VoiceChannel } from "../lib/voice-channel";
+import { createVoicePlatform } from "../lib/voice-platform";
+import type { CaseCommand } from "./AppContext";
+
+const SERVER_URL =
+  process.env.EXPO_PUBLIC_GAME_SERVER_URL ?? "http://ecap-server.local:3001";
+
+const client = new GameClient({ url: SERVER_URL, role: "gm" });
+const voice = new VoiceChannel({
+  role: "gm",
+  platform: createVoicePlatform(),
+  sendSignal: client.sendSignal,
+});
+
+client.onSignal(voice.handleSignal);
 
 export const useAppState = () => {
-  const [actualLevel, setActualLevel] = useState(0);
-  const [status, setStatus] = useState<GameStatus>("waiting");
-  const [cases, setCases] = useState<Case[]>(CASES);
-  const [viewCase, setViewCase] = useState<number>(0);
+  const snapshot = useSyncExternalStore(
+    client.subscribe,
+    client.getSnapshot,
+    client.getSnapshot,
+  );
+  const game = snapshot.state;
+  const { i18n } = useTranslation();
+  const language = game?.language ?? null;
+  const voiceStatus = useSyncExternalStore(
+    voice.subscribe,
+    voice.getStatus,
+    voice.getStatus,
+  );
+  const commsOpen = game?.commsOpen ?? false;
+  const voiceActive =
+    commsOpen && snapshot.synced && snapshot.presence.game > 0;
 
-  const incrementLevel = useCallback(() => {
-    setActualLevel((previous) => previous + 1);
+  const [viewSelection, setViewSelection] = useState<{
+    caseId: number;
+    whileCurrent: number | null;
+  } | null>(null);
+  const [pendingCommand, setPendingCommand] = useState<CommandType | null>(
+    null,
+  );
+  const [commandError, setCommandError] = useState<string | null>(null);
+
+  const currentCaseId = game?.currentCaseId ?? null;
+  const status: GameStatus = game?.phase ?? "connecting";
+
+  // Le cas consulté suit le cas en cours dès que celui-ci change.
+  const viewCase =
+    viewSelection?.whileCurrent === currentCaseId
+      ? viewSelection.caseId
+      : (currentCaseId ?? 0);
+
+  const setViewCase = (caseId: number) =>
+    setViewSelection({ caseId, whileCurrent: currentCaseId });
+
+  useEffect(() => {
+    client.start();
+    return client.stop;
   }, []);
 
+  useEffect(() => {
+    voice.setActive(voiceActive);
+  }, [voiceActive]);
+
+  // Le Game Master et le chronophone affichent la langue choisie pour la partie.
+  useEffect(() => {
+    if (language) void i18n.changeLanguage(language);
+  }, [i18n, language]);
+
+  // L'interface ne change qu'à la réception de l'état : ici, seul le refus est à montrer.
+  const send = useCallback(
+    async <T extends CommandType>(type: T, payload: CommandPayloads[T]) => {
+      setPendingCommand(type);
+      setCommandError(null);
+
+      const result = await client.send(type, payload);
+
+      setPendingCommand(null);
+
+      if (result.status === "rejected" || result.status === "timeout") {
+        console.warn(
+          `Commande ${type} : ${result.status} ${result.code ?? ""}`,
+        );
+        setCommandError(result.code ?? "TIMEOUT");
+      }
+
+      if (result.status === "noop") setCommandError("NOOP");
+    },
+    [],
+  );
+
+  const isCommandAvailable = (type: CommandType) =>
+    snapshot.synced &&
+    pendingCommand === null &&
+    (game?.available.gm.includes(type) ?? false);
+
+  const sendCaseCommand = (type: CaseCommand) => {
+    if (currentCaseId !== null) void send(type, { caseId: currentCaseId });
+  };
+
+  const fillCode = (code: string) => {
+    if (currentCaseId !== null) {
+      void send("syncCode.fill", { caseId: currentCaseId, code });
+    }
+  };
+
   return {
-    actualLevel,
-    setActualLevel,
-    incrementLevel,
+    language,
+    setLanguage: (next: Language) =>
+      void send("game.setLanguage", { language: next }),
 
     status,
-    setStatus,
-
-    cases,
-    setCases,
+    cases: game?.cases ?? [],
+    currentCaseId,
 
     viewCase,
     setViewCase,
+
+    connected: snapshot.connection === "connected",
+    synced: snapshot.synced,
+    presence: snapshot.presence,
+    serverOutdated: snapshot.connectionError === "PROTOCOL_MISMATCH",
+
+    commsOpen,
+    voiceStatus,
+    openComms: () => void send("comms.open", {}),
+    closeComms: () => void send("comms.close", {}),
+
+    cinderSolved: game?.cinderSolved ?? false,
+    unlockObjectsFinder: () => void send("cinder.solve", {}),
+
+    pendingCommand,
+    commandError,
+    isCommandAvailable,
+
+    startGame: () => void send("game.start", {}),
+    resetGame: () => void send("game.reset", {}),
+    launchCase: (caseId: number) => void send("case.launch", { caseId }),
+    sendCaseCommand,
+    fillCode,
   };
 };

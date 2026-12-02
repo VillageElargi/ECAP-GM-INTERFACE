@@ -1,1 +1,90 @@
-{}
+{
+  "confirm_action": "Aktion bestätigen",
+  "launch_grs": "Möchten Sie das GRS wirklich starten?",
+  "launch_grs_dsc": "Das GRS befindet sich im Wartezustand. Sobald Sie diesen Schritt bestätigen, startet das GRS und es gibt kein Zurück mehr.",
+  "pending_grs": "GRS im Wartezustand",
+  "pending_grs_dsc": "Das GRS wartet auf den Start. Sobald Sie es aus der Ferne gestartet haben, beginnt die Startsequenz und die Spieler können mit der Suche nach Fällen beginnen.",
+  "starting_grs": "GRS wird gestartet",
+  "starting_grs_dsc": "Das GRS wird gestartet. Alle Funktionen stehen nach den Startanimationen zur Verfügung.",
+  "case": "Fall",
+  "actual_case": "Aktueller Fall",
+  "validated": "Bestätigt",
+  "waiting": "Wartet auf den Start",
+  "steps": {
+    "searching": "Suche nach dem Fall läuft",
+    "navigating": "Suche nach der Kategorie läuft",
+    "preventing": "Eingabe der Synchronisationscodes :entered/:total",
+    "convincing": "Die Spieler müssen Sie überzeugen",
+    "no_infos": "Keine Informationen verfügbar",
+    "briefing": "Einführungsnachricht wird abgespielt",
+    "finished": "Spiel beendet"
+  },
+  "commands": {
+    "launch": "Start :case",
+    "launch_dsc": "Startet den ausgewählten Fall oder startet ihn neu: Das Chronophon kehrt in den Suchmodus zurück",
+    "read": "Nachricht senden :case",
+    "read_dsc": "Sendet die Einführungsnachricht des Falls und schaltet das Chronophon in den GRS-Modus",
+    "navigate": "Schadenseite :case",
+    "navigate_dsc": "Schaltet das Chronophon in den Präventionsmodus",
+    "fill": "Sync-Codes ausfüllen :case",
+    "fill_dsc": "Füllt die Synchronisationscodes des Falls aus",
+    "comunicate": "Kommunikation Überzeugen :case",
+    "comunicate_dsc": "Füllt die Codes des Falls aus, schaltet das Chronophon in den Überzeugungsmodus und öffnet die Kommunikation",
+    "validate": "Bestätigen :case",
+    "validate_dsc": "Bestätigt den Fall, auch wenn noch Schritte offen sind, und schaltet das Chronophon in den Suchmodus. (CLIMAX: Spielende-Modus)"
+  },
+  "actions": {
+    "confirm": "Bestätigen",
+    "cancel": "Abbrechen",
+    "start_grs": "GRS starten",
+    "fill": "Ausfüllen",
+    "reset_game": "Spiel zurücksetzen",
+    "select_case": "Fall zum Neustart auswählen",
+    "open_comms": "Kommunikation öffnen",
+    "close_comms": "Kommunikation schliessen",
+    "unlock_finder": "ObjectsFinder freischalten"
+  },
+  "connecting_server": "Verbindung zum Server",
+  "connecting_server_dsc": "Warten auf den Spielstand. Solange der Server nicht antwortet, sind keine Befehle möglich.",
+  "connection_lost": "Verbindung zum Server verloren: letzter bekannter Stand wird angezeigt, neue Verbindung wird aufgebaut.",
+  "reset_game": "Möchten Sie das Spiel wirklich zurücksetzen?",
+  "reset_game_dsc": "Der aktuelle Fortschritt wird gelöscht und ein neues Spiel steht zum Start bereit. Diese Aktion kann nicht rückgängig gemacht werden. Cinder und Lights Out kehren ebenfalls zu ihrem Startbildschirm zurück.",
+  "game_end": {
+    "finished": "Spiel beendet",
+    "finished_dsc": "Alle Fälle sind bestätigt. Starten Sie einen Fall neu oder setzen Sie das Spiel für die nächsten Spieler zurück."
+  },
+  "presence": {
+    "online": "Chronophon verbunden",
+    "offline": "Chronophon getrennt"
+  },
+  "errors": {
+    "DEFAULT": "Der Befehl wurde abgelehnt, der Spielstand ist unverändert.",
+    "OFFLINE": "Befehl nicht gesendet: Verbindung zum Server verloren.",
+    "NOT_SYNCED": "Befehl nicht gesendet: Spielstand noch unbekannt.",
+    "TIMEOUT": "Keine Antwort vom Server: Der Bildschirm zeigt den letzten bestätigten Stand.",
+    "INVALID_STATE": "Befehl abgelehnt: in dieser Spielphase nicht möglich.",
+    "STALE_CASE": "Befehl abgelehnt: Dieser Fall ist nicht mehr der aktuelle Fall.",
+    "STALE_GAME": "Befehl abgelehnt: Er betrifft ein früheres Spiel.",
+    "PERSISTENCE_FAILED": "Speichern auf dem Server nicht möglich: Der Spielstand ist unverändert.",
+    "NOOP": "Nichts zu tun: Das Spiel befindet sich bereits in diesem Zustand."
+  },
+  "launch_case": "Möchten Sie :case wirklich starten?",
+  "launch_case_dsc": "Das Chronophon kehrt für diesen Fall in den Suchmodus zurück. Der Fortschritt dieses Falls und der folgenden Fälle wird gelöscht.",
+  "server_outdated": "Server und Anwendung haben unterschiedliche Versionen: Starten Sie das Chronophon neu und laden Sie diese Anwendung neu. Die Verbindung wird von selbst wiederhergestellt.",
+  "voice": {
+    "closed": "Kommunikation geschlossen",
+    "connecting": "Sprachkanal wird verbunden...",
+    "connected": "Sprachkanal offen",
+    "microphone_error": "Mikrofon nicht verfügbar: Erlauben Sie dieser Anwendung den Zugriff",
+    "unsupported": "Sprachkanal in Expo Go nicht verfügbar: Er funktioniert in der kompilierten Anwendung",
+    "failed": "Sprachkanal unterbrochen, neuer Versuch...",
+    "waiting_game": "Kommunikation offen, Warten auf das Chronophon"
+  },
+  "skip_case": ":case bestätigen, ohne die Schritte abzuschliessen?",
+  "skip_case_dsc": "Die verbleibenden Schritte werden übersprungen und das Chronophon wechselt zum nächsten Fall oder, beim letzten Fall, zum Spielende.",
+  "finder": {
+    "unlocked": "ObjectsFinder freigeschaltet",
+    "unlock": "ObjectsFinder freischalten, ohne auf Cinder zu warten?",
+    "unlock_dsc": "Der Plan erscheint sofort auf dem ObjectsFinder-Tablet, auch wenn noch nicht alle Cinder-Matches gefunden wurden. Er bleibt offen, bis das Spiel zurückgesetzt wird."
+  }
+}

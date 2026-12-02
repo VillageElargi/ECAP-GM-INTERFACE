@@ -15,11 +15,13 @@
     "navigating": "Recherche de la caégorie en cours",
     "preventing": "Saisie des codes de synchronisation :entered/:total",
     "convincing": "Les joueurs doivent vous convaincre",
-    "no_infos": "Aucune info disponible"
+    "no_infos": "Aucune info disponible",
+    "briefing": "Lecture du message d'introduction",
+    "finished": "Partie terminée"
   },
   "commands": {
     "launch": "Lancement :case",
-    "launch_dsc": "Met le chronophone en mode Recherche",
+    "launch_dsc": "Lance ou relance le cas sélectionné : le chronophone repart en mode Recherche",
     "read": "Envoi message :case",
     "read_dsc": "Envoie le message d'introduction au cas, fait passer le chronophone en mode GRS",
     "navigate": "Page sinistre :case",
@@ -27,13 +29,62 @@
     "fill": "Remplissage sync codes :case",
     "fill_dsc": "Remplit les codes de synchronisation du cas",
     "comunicate": "Communication convaincre :case",
-    "comunicate_dsc": "Ouvre le micro du Game Master pour entendre les arguments",
+    "comunicate_dsc": "Remplit les codes du cas, met le chronophone en mode Convaincre et ouvre la communication",
     "validate": "Valider :case",
-    "validate_dsc": "Valide le cas et met le chronophone en mode recherche. (CLIMAX: mode fin de partie)"
+    "validate_dsc": "Valide le cas, même si des étapes restent à faire, et met le chronophone en mode recherche. (CLIMAX: mode fin de partie)"
   },
   "actions": {
     "confirm": "Confirmer",
     "cancel": "Annuler",
-    "start_grs": "Démarer le GRS"
+    "start_grs": "Démarer le GRS",
+    "fill": "Remplir",
+    "reset_game": "Réinitialiser la partie",
+    "select_case": "Sélectionnez un cas à relancer",
+    "open_comms": "Ouvrir la communication",
+    "close_comms": "Fermer la communication",
+    "unlock_finder": "Débloquer ObjectsFinder"
+  },
+  "connecting_server": "Connexion au serveur",
+  "connecting_server_dsc": "En attente de l'état de la partie. Aucune commande n'est possible tant que le serveur ne répond pas.",
+  "connection_lost": "Connexion au serveur perdue : affichage du dernier état connu, reconnexion en cours.",
+  "reset_game": "Voulez-vous vraiment réinitialiser la partie ?",
+  "reset_game_dsc": "La progression actuelle sera effacée et une nouvelle partie sera prête à être lancée. Cette action est irréversible. Cinder et Lights Out reviendront aussi à leur écran d'accueil.",
+  "game_end": {
+    "finished": "Partie terminée",
+    "finished_dsc": "Tous les cas sont validés. Relancez un cas, ou réinitialisez la partie pour accueillir les prochains joueurs."
+  },
+  "presence": {
+    "online": "Chronophone connecté",
+    "offline": "Chronophone déconnecté"
+  },
+  "errors": {
+    "DEFAULT": "La commande a été refusée, l'état de la partie est inchangé.",
+    "OFFLINE": "Commande non envoyée : connexion au serveur perdue.",
+    "NOT_SYNCED": "Commande non envoyée : état de la partie encore inconnu.",
+    "TIMEOUT": "Pas de réponse du serveur : l'écran reflète le dernier état confirmé.",
+    "INVALID_STATE": "Commande refusée : impossible à cette étape de la partie.",
+    "STALE_CASE": "Commande refusée : ce cas n'est plus le cas en cours.",
+    "STALE_GAME": "Commande refusée : elle concerne une partie précédente.",
+    "PERSISTENCE_FAILED": "Sauvegarde impossible sur le serveur : l'état de la partie est inchangé.",
+    "NOOP": "Rien à faire : la partie est déjà dans cet état."
+  },
+  "launch_case": "Voulez-vous vraiment lancer :case ?",
+  "launch_case_dsc": "Le chronophone repart en mode Recherche sur ce cas. Sa progression et celle des cas suivants seront effacées.",
+  "server_outdated": "Serveur et application en versions différentes : redémarrez le chronophone et rechargez cette application. La connexion reprendra seule.",
+  "voice": {
+    "closed": "Communication fermée",
+    "connecting": "Connexion du canal vocal...",
+    "connected": "Canal vocal ouvert",
+    "microphone_error": "Micro indisponible : autorisez son accès à cette application",
+    "unsupported": "Canal vocal indisponible dans Expo Go : il fonctionnera dans l'application compilée",
+    "failed": "Canal vocal interrompu, nouvelle tentative...",
+    "waiting_game": "Communication ouverte, en attente du chronophone"
+  },
+  "skip_case": "Valider :case sans terminer ses étapes ?",
+  "skip_case_dsc": "Les étapes restantes seront sautées et le chronophone passera au cas suivant, ou à la fin de partie s'il s'agit du dernier.",
+  "finder": {
+    "unlocked": "ObjectsFinder débloqué",
+    "unlock": "Débloquer ObjectsFinder sans attendre Cinder ?",
+    "unlock_dsc": "Le plan s'affichera tout de suite sur la tablette ObjectsFinder, même si tous les matchs de Cinder ne sont pas trouvés. Il restera ouvert jusqu'à la réinitialisation de la partie."
   }
 }
