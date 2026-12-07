@@ -29,6 +29,7 @@ const CaseProgress = () => {
     status === "briefing" ||
     status === "navigating" ||
     status === "convincing" ||
+    status === "intervening" ||
     status === "finished"
   ) {
     return <Text style={styles.step}>{t(`steps.${status}`)}</Text>;

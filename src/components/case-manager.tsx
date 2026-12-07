@@ -74,7 +74,9 @@ const CaseManager = () => {
             disabled={!isCommandAvailable(command.command)}
             onPress={() => {
               // Valider saute des étapes : un double appui ne doit pas emporter aussi le cas suivant.
-              if (command.command === "case.validate" && status !== "convincing") {
+              if (command.command === "case.validate" &&
+                status !== "convincing" &&
+                status !== "intervening") {
                 setValidateModal(true);
               } else if (isCaseCommand(command.command)) {
                 sendCaseCommand(command.command);

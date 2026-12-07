@@ -39,6 +39,7 @@ const CaseCard = () => {
         break;
       case "preventing":
       case "convincing":
+      case "intervening":
         step = 2;
         break;
       default:

@@ -15,6 +15,7 @@
     "navigating": "Searching for the category",
     "preventing": "Entering synchronisation codes :entered/:total",
     "convincing": "The players must convince you",
+    "intervening": "Climax: the players are acting in the technical room, validate when they arrive",
     "no_infos": "No information available",
     "briefing": "Reading the introduction message",
     "finished": "Game over"
@@ -86,5 +87,19 @@
     "unlocked": "ObjectsFinder unlocked",
     "unlock": "Unlock ObjectsFinder without waiting for Cinder?",
     "unlock_dsc": "The map will appear right away on the ObjectsFinder tablet, even if not all Cinder matches have been found. It will stay open until the game is reset."
+  },
+  "machine": {
+    "button": "GRS machine",
+    "title": "GRS machine",
+    "dsc": "These orders act on the chronophone computer. The current game is kept by the server.",
+    "restart": "Restart the application",
+    "restart_dsc": "The screen turns off, the application closes and starts again (about 15 seconds). Use it if the GRS is stuck or shows nothing.",
+    "reboot": "Restart the machine",
+    "reboot_dsc": "The chronophone shuts down and starts again completely (about 1 minute). The application starts again on its own.",
+    "shutdown": "Shut down the machine",
+    "shutdown_dsc": "The chronophone shuts down completely. To turn it back on, unplug and replug its power supply.",
+    "sent": "Order sent to the GRS.",
+    "not_delivered": "The GRS did not receive the order: it is not connected to the server.",
+    "offline": "The GRS is offline: no order can be sent to it."
   }
 }

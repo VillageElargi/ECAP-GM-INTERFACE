@@ -15,6 +15,7 @@
     "navigating": "Ricerca della categoria in corso",
     "preventing": "Inserimento dei codici di sincronizzazione :entered/:total",
     "convincing": "I giocatori devono convincervi",
+    "intervening": "Climax: i giocatori intervengono nel locale tecnico, convalidate al loro arrivo",
     "no_infos": "Nessuna informazione disponibile",
     "briefing": "Lettura del messaggio introduttivo",
     "finished": "Partita terminata"
@@ -86,5 +87,19 @@
     "unlocked": "ObjectsFinder sbloccato",
     "unlock": "Sbloccare ObjectsFinder senza aspettare Cinder?",
     "unlock_dsc": "La mappa apparirà subito sul tablet ObjectsFinder, anche se non tutti i match di Cinder sono stati trovati. Resterà aperta fino al reset della partita."
+  },
+  "machine": {
+    "button": "Macchina GRS",
+    "title": "Macchina del GRS",
+    "dsc": "Questi comandi agiscono sul computer del cronofono. La partita in corso è conservata dal server.",
+    "restart": "Riavviare l'applicazione",
+    "restart_dsc": "Lo schermo si spegne, l'applicazione si chiude e si riavvia (circa 15 secondi). Da usare se il GRS è bloccato o non mostra più nulla.",
+    "reboot": "Riavviare la macchina",
+    "reboot_dsc": "Il cronofono si spegne e si riavvia completamente (circa 1 minuto). L'applicazione si riavvia da sola all'avvio.",
+    "shutdown": "Spegnere la macchina",
+    "shutdown_dsc": "Il cronofono si spegne completamente. Per riaccenderlo bisognerà staccare e ricollegare l'alimentazione.",
+    "sent": "Comando inviato al GRS.",
+    "not_delivered": "Il GRS non ha ricevuto il comando: non è collegato al server.",
+    "offline": "Il GRS è scollegato: non è possibile inviargli comandi."
   }
 }

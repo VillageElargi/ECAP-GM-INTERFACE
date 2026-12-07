@@ -15,6 +15,7 @@
     "navigating": "Recherche de la caégorie en cours",
     "preventing": "Saisie des codes de synchronisation :entered/:total",
     "convincing": "Les joueurs doivent vous convaincre",
+    "intervening": "Climax : les joueurs interviennent dans la salle technique, validez à leur arrivée",
     "no_infos": "Aucune info disponible",
     "briefing": "Lecture du message d'introduction",
     "finished": "Partie terminée"
@@ -86,5 +87,19 @@
     "unlocked": "ObjectsFinder débloqué",
     "unlock": "Débloquer ObjectsFinder sans attendre Cinder ?",
     "unlock_dsc": "Le plan s'affichera tout de suite sur la tablette ObjectsFinder, même si tous les matchs de Cinder ne sont pas trouvés. Il restera ouvert jusqu'à la réinitialisation de la partie."
+  },
+  "machine": {
+    "button": "Machine GRS",
+    "title": "Machine du GRS",
+    "dsc": "Ces ordres agissent sur l'ordinateur du chronophone. La partie en cours est conservée par le serveur.",
+    "restart": "Redémarrer l'application",
+    "restart_dsc": "L'écran s'éteint, l'application se ferme et se relance (environ 15 secondes). À utiliser si le GRS est bloqué ou n'affiche plus rien.",
+    "reboot": "Redémarrer la machine",
+    "reboot_dsc": "Le chronophone s'éteint puis redémarre complètement (environ 1 minute). L'application se relance seule au démarrage.",
+    "shutdown": "Éteindre la machine",
+    "shutdown_dsc": "Le chronophone s'éteint complètement. Pour le rallumer, il faudra couper puis remettre son alimentation.",
+    "sent": "Ordre envoyé au GRS.",
+    "not_delivered": "Le GRS n'a pas reçu l'ordre : il n'est pas connecté au serveur.",
+    "offline": "Le GRS est déconnecté : aucun ordre ne peut lui être envoyé."
   }
 }

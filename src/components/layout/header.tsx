@@ -3,6 +3,7 @@ import { useApp } from "@/context/useApp";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, Text, View } from "react-native";
+import GRSMachine from "../grs-machine";
 import LanguageSelector from "../language-selector";
 import Button from "../ui/button";
 import Modal from "../ui/modal";
@@ -48,6 +49,7 @@ const Header = () => {
 
       <View style={styles.actions}>
         <LanguageSelector />
+        <GRSMachine />
         <Button
           title={t("actions.reset_game")}
           type="danger"

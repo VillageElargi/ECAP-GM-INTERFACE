@@ -3,7 +3,7 @@
 // Contient le contrat du protocole et le transport, aucune règle métier.
 import { io, type Socket } from "socket.io-client";
 
-export const PROTOCOL_VERSION = 7;
+export const PROTOCOL_VERSION = 8;
 
 export const LANGUAGES = ["fr", "en", "de", "it"] as const;
 
@@ -21,6 +21,7 @@ export type GamePhase =
   | "navigating"
   | "preventing"
   | "convincing"
+  | "intervening"
   | "finished";
 
 export type SyncCodeState = {
@@ -33,7 +34,11 @@ export type SyncCodeState = {
 export type GameCase = {
   id: number;
   name: string;
-  path: string[];
+  // null pour le climax : pas de catégorie dans le GRS.
+  path: string[] | null;
+  climax: boolean;
+  // Un code peut aller dans n'importe quel champ du cas de même forme.
+  codesAnyOrder: boolean;
   status: "pending" | "active" | "validated";
   validatedAt: string | null;
   validatedBy: Role | null;
@@ -95,6 +100,15 @@ export type GameEvent = {
 
 export type Presence = Record<Role, number>;
 
+// Ordres du Game Master sur la machine du chronophone : redémarrer l'application,
+// redémarrer la machine, l'éteindre.
+export const DEVICE_ACTIONS = [
+  "app.restart",
+  "machine.reboot",
+  "machine.shutdown",
+] as const;
+export type DeviceAction = (typeof DEVICE_ACTIONS)[number];
+
 export type VoiceSignal = {
   session: string;
   description?: { type: string; sdp?: string };
@@ -154,6 +168,7 @@ export class GameClient {
   private readonly listeners = new Set<() => void>();
   private readonly pending = new Map<string, PendingCommand>();
   private readonly signalListeners = new Set<(signal: VoiceSignal) => void>();
+  private readonly deviceListeners = new Set<(action: DeviceAction) => void>();
   private socket: Socket | null = null;
   private counter = 0;
   private snapshot: GameClientSnapshot = {
@@ -225,6 +240,12 @@ export class GameClient {
     socket.on("game:signal", (signal: VoiceSignal) => {
       this.signalListeners.forEach((listener) => listener(signal));
     });
+    socket.on("device:action", (message: { action?: DeviceAction }) => {
+      const action = message?.action;
+      if (action && DEVICE_ACTIONS.includes(action)) {
+        this.deviceListeners.forEach((listener) => listener(action));
+      }
+    });
     socket.on("game:event", (event: GameEvent) => {
       this.options.onEvent?.(event);
     });
@@ -256,6 +277,34 @@ export class GameClient {
   sendSignal = (signal: VoiceSignal) => {
     if (this.socket?.connected) this.socket.emit("game:signal", signal);
   };
+
+  // Chronophone : ordre du Game Master sur la machine (voir DeviceAction).
+  onDeviceAction = (listener: (action: DeviceAction) => void) => {
+    this.deviceListeners.add(listener);
+    return () => {
+      this.deviceListeners.delete(listener);
+    };
+  };
+
+  // Game Master : envoie l'ordre aux chronophones connectés. Résout leur nombre (0 : personne
+  // ne l'a reçu, chronophone hors ligne ou serveur injoignable).
+  sendDeviceAction = (action: DeviceAction) =>
+    new Promise<number>((resolve) => {
+      if (!this.socket?.connected) {
+        resolve(0);
+        return;
+      }
+
+      this.socket
+        .timeout(this.options.ackTimeoutMs ?? 4000)
+        .emit(
+          "device:action",
+          { action },
+          (error: Error | null, reply?: { delivered?: number }) => {
+            resolve(error ? 0 : (reply?.delivered ?? 0));
+          },
+        );
+    });
 
   // Demande au serveur de s'arrêter pour être relancé par son gestionnaire de service.
   // Résout `true` seulement si le serveur a accepté ; impossible s'il est injoignable.

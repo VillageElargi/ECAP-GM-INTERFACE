@@ -139,6 +139,8 @@ export const useAppState = () => {
     cinderSolved: game?.cinderSolved ?? false,
     unlockObjectsFinder: () => void send("cinder.solve", {}),
 
+    sendDeviceAction: client.sendDeviceAction,
+
     pendingCommand,
     commandError,
     isCommandAvailable,

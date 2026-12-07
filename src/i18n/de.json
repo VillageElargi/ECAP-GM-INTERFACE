@@ -15,6 +15,7 @@
     "navigating": "Suche nach der Kategorie läuft",
     "preventing": "Eingabe der Synchronisationscodes :entered/:total",
     "convincing": "Die Spieler müssen Sie überzeugen",
+    "intervening": "Climax: Die Spieler greifen im Technikraum ein, bestätigen Sie bei ihrer Ankunft",
     "no_infos": "Keine Informationen verfügbar",
     "briefing": "Einführungsnachricht wird abgespielt",
     "finished": "Spiel beendet"
@@ -86,5 +87,19 @@
     "unlocked": "ObjectsFinder freigeschaltet",
     "unlock": "ObjectsFinder freischalten, ohne auf Cinder zu warten?",
     "unlock_dsc": "Der Plan erscheint sofort auf dem ObjectsFinder-Tablet, auch wenn noch nicht alle Cinder-Matches gefunden wurden. Er bleibt offen, bis das Spiel zurückgesetzt wird."
+  },
+  "machine": {
+    "button": "GRS-Rechner",
+    "title": "Rechner des GRS",
+    "dsc": "Diese Befehle wirken auf den Computer des Chronophons. Das laufende Spiel bleibt auf dem Server erhalten.",
+    "restart": "Anwendung neu starten",
+    "restart_dsc": "Der Bildschirm wird schwarz, die Anwendung schliesst sich und startet neu (etwa 15 Sekunden). Verwenden, wenn das GRS hängt oder nichts mehr anzeigt.",
+    "reboot": "Rechner neu starten",
+    "reboot_dsc": "Das Chronophon fährt herunter und startet vollständig neu (etwa 1 Minute). Die Anwendung startet danach von selbst.",
+    "shutdown": "Rechner ausschalten",
+    "shutdown_dsc": "Das Chronophon schaltet sich vollständig aus. Zum Wiedereinschalten muss die Stromversorgung getrennt und wieder angeschlossen werden.",
+    "sent": "Befehl an das GRS gesendet.",
+    "not_delivered": "Das GRS hat den Befehl nicht erhalten: Es ist nicht mit dem Server verbunden.",
+    "offline": "Das GRS ist getrennt: Es kann kein Befehl gesendet werden."
   }
 }

@@ -1,6 +1,11 @@
 import { createContext } from "react";
 
-import type { CommandType, Language, Presence } from "../lib/game-client";
+import type {
+  CommandType,
+  DeviceAction,
+  Language,
+  Presence,
+} from "../lib/game-client";
 import type { VoiceStatus } from "../lib/voice-channel";
 import type { Case, GameStatus } from "../interfaces";
 
@@ -28,6 +33,9 @@ export type AppContextValue = {
   // Tous les matchs de Cinder trouvés : ObjectsFinder est déverrouillé.
   cinderSolved: boolean;
   unlockObjectsFinder: () => void;
+
+  // Ordre à la machine du GRS ; résout le nombre de chronophones qui l'ont reçu.
+  sendDeviceAction: (action: DeviceAction) => Promise<number>;
 
   pendingCommand: CommandType | null;
   commandError: string | null;
