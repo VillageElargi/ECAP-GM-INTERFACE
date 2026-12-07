@@ -101,5 +101,14 @@
     "sent": "Order sent to the GRS.",
     "not_delivered": "The GRS did not receive the order: it is not connected to the server.",
     "offline": "The GRS is offline: no order can be sent to it."
+  },
+  "full_reset": {
+    "button": "Reset everything",
+    "title": "Reset everything?",
+    "dsc": "Use this if the server, this interface and the GRS no longer show the same case. A new game starts on the server, the GRS application restarts (about 15 seconds) and this interface reconnects. Current progress is lost.",
+    "done": "Everything has been reset. The GRS is restarting.",
+    "game_failed": "The server could not reset the game. Check the connection to the server.",
+    "grs_offline": "Game reset, but the GRS did not receive the restart order: it is not connected to the server.",
+    "close": "Close"
   }
 }

@@ -101,5 +101,14 @@
     "sent": "Befehl an das GRS gesendet.",
     "not_delivered": "Das GRS hat den Befehl nicht erhalten: Es ist nicht mit dem Server verbunden.",
     "offline": "Das GRS ist getrennt: Es kann kein Befehl gesendet werden."
+  },
+  "full_reset": {
+    "button": "Alles zurücksetzen",
+    "title": "Alles zurücksetzen?",
+    "dsc": "Verwenden, wenn Server, diese Oberfläche und das GRS nicht mehr denselben Fall anzeigen. Auf dem Server startet ein neues Spiel, die GRS-Anwendung startet neu (etwa 15 Sekunden) und diese Oberfläche verbindet sich neu. Der aktuelle Fortschritt geht verloren.",
+    "done": "Alles wurde zurückgesetzt. Das GRS startet neu.",
+    "game_failed": "Der Server konnte das Spiel nicht zurücksetzen. Prüfen Sie die Verbindung zum Server.",
+    "grs_offline": "Spiel zurückgesetzt, aber das GRS hat den Neustartbefehl nicht erhalten: Es ist nicht mit dem Server verbunden.",
+    "close": "Schliessen"
   }
 }

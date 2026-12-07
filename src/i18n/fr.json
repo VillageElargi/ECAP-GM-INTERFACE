@@ -101,5 +101,14 @@
     "sent": "Ordre envoyé au GRS.",
     "not_delivered": "Le GRS n'a pas reçu l'ordre : il n'est pas connecté au serveur.",
     "offline": "Le GRS est déconnecté : aucun ordre ne peut lui être envoyé."
+  },
+  "full_reset": {
+    "button": "Tout remettre à zéro",
+    "title": "Tout remettre à zéro ?",
+    "dsc": "À utiliser si le serveur, cette interface et le GRS n'affichent plus le même cas. Une nouvelle partie démarre sur le serveur, l'application du GRS redémarre (environ 15 secondes) et cette interface se reconnecte. La progression actuelle est perdue.",
+    "done": "Tout est remis à zéro. Le GRS redémarre.",
+    "game_failed": "Le serveur n'a pas pu réinitialiser la partie. Vérifiez la connexion au serveur.",
+    "grs_offline": "Partie réinitialisée, mais le GRS n'a pas reçu l'ordre de redémarrer : il n'est pas connecté au serveur.",
+    "close": "Fermer"
   }
 }

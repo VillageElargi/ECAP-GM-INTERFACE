@@ -10,7 +10,7 @@ import {
 } from "../lib/game-client";
 import { VoiceChannel } from "../lib/voice-channel";
 import { createVoicePlatform } from "../lib/voice-platform";
-import type { CaseCommand } from "./AppContext";
+import type { CaseCommand, FullResetResult } from "./AppContext";
 
 const SERVER_URL =
   process.env.EXPO_PUBLIC_GAME_SERVER_URL ?? "http://ecap-server.local:3001";
@@ -108,6 +108,26 @@ export const useAppState = () => {
     if (currentCaseId !== null) void send(type, { caseId: currentCaseId });
   };
 
+  // Secours quand le serveur, cette interface et le chronophone ne montrent plus la même chose :
+  // nouvelle partie sur le serveur, application du chronophone relancée (son état local repart
+  // de zéro), puis reconnexion de cette interface pour relire l'état du serveur.
+  const resetEverything = async (): Promise<FullResetResult> => {
+    setPendingCommand("game.reset");
+    setCommandError(null);
+
+    const reset = await client.send("game.reset", {});
+    const gameReset = reset.status === "applied" || reset.status === "noop";
+    const chronophoneRestarted =
+      (await client.sendDeviceAction("app.restart")) > 0;
+
+    setViewSelection(null);
+    client.stop();
+    client.start();
+    setPendingCommand(null);
+
+    return { gameReset, chronophoneRestarted };
+  };
+
   const fillCode = (code: string) => {
     if (currentCaseId !== null) {
       void send("syncCode.fill", { caseId: currentCaseId, code });
@@ -147,6 +167,7 @@ export const useAppState = () => {
 
     startGame: () => void send("game.start", {}),
     resetGame: () => void send("game.reset", {}),
+    resetEverything,
     launchCase: (caseId: number) => void send("case.launch", { caseId }),
     sendCaseCommand,
     fillCode,

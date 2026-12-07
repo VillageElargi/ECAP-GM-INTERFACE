@@ -3,6 +3,7 @@ import { useApp } from "@/context/useApp";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { StyleSheet, Text, View } from "react-native";
+import FullReset from "../full-reset";
 import GRSMachine from "../grs-machine";
 import LanguageSelector from "../language-selector";
 import Button from "../ui/button";
@@ -57,6 +58,7 @@ const Header = () => {
           disabled={!isCommandAvailable("game.reset")}
           onPress={() => setResetOpen(true)}
         />
+        <FullReset />
       </View>
     </View>
   );

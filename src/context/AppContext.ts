@@ -43,9 +43,16 @@ export type AppContextValue = {
 
   startGame: () => void;
   resetGame: () => void;
+  // Tout remettre à l'état initial : serveur, chronophone et cette interface.
+  resetEverything: () => Promise<FullResetResult>;
   launchCase: (caseId: number) => void;
   sendCaseCommand: (type: CaseCommand) => void;
   fillCode: (code: string) => void;
+};
+
+export type FullResetResult = {
+  gameReset: boolean;
+  chronophoneRestarted: boolean;
 };
 
 export type CaseCommand =

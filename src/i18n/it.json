@@ -101,5 +101,14 @@
     "sent": "Comando inviato al GRS.",
     "not_delivered": "Il GRS non ha ricevuto il comando: non è collegato al server.",
     "offline": "Il GRS è scollegato: non è possibile inviargli comandi."
+  },
+  "full_reset": {
+    "button": "Azzerare tutto",
+    "title": "Azzerare tutto?",
+    "dsc": "Da usare se il server, questa interfaccia e il GRS non mostrano più lo stesso caso. Sul server inizia una nuova partita, l'applicazione del GRS si riavvia (circa 15 secondi) e questa interfaccia si ricollega. I progressi attuali vanno persi.",
+    "done": "Tutto è stato azzerato. Il GRS si sta riavviando.",
+    "game_failed": "Il server non ha potuto azzerare la partita. Verificate la connessione al server.",
+    "grs_offline": "Partita azzerata, ma il GRS non ha ricevuto il comando di riavvio: non è collegato al server.",
+    "close": "Chiudi"
   }
 }
