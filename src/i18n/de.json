@@ -42,8 +42,7 @@
     "reset_game": "Spiel zurücksetzen",
     "select_case": "Fall zum Neustart auswählen",
     "open_comms": "Kommunikation öffnen",
-    "close_comms": "Kommunikation schliessen",
-    "unlock_finder": "ObjectsFinder freischalten"
+    "close_comms": "Kommunikation schliessen"
   },
   "connecting_server": "Verbindung zum Server",
   "connecting_server_dsc": "Warten auf den Spielstand. Solange der Server nicht antwortet, sind keine Befehle möglich.",
@@ -83,10 +82,12 @@
   },
   "skip_case": ":case bestätigen, ohne die Schritte abzuschliessen?",
   "skip_case_dsc": "Die verbleibenden Schritte werden übersprungen und das Chronophon wechselt zum nächsten Fall oder, beim letzten Fall, zum Spielende.",
-  "finder": {
-    "unlocked": "ObjectsFinder freigeschaltet",
-    "unlock": "ObjectsFinder freischalten, ohne auf Cinder zu warten?",
-    "unlock_dsc": "Der Plan erscheint sofort auf dem ObjectsFinder-Tablet, auch wenn noch nicht alle Cinder-Matches gefunden wurden. Er bleibt offen, bis das Spiel zurückgesetzt wird."
+  "plan": {
+    "unlock": "Plan freischalten",
+    "unlocked": "Plan freigeschaltet",
+    "confirm": "Plan freischalten, ohne auf Cinder zu warten?",
+    "confirm_dsc": "Der Plan erscheint sofort auf dem Plan-Tablet, auch wenn noch nicht alle Cinder-Matches gefunden wurden. Er bleibt offen, bis das Spiel zurückgesetzt wird.",
+    "hint": "Der Plan öffnet sich, sobald alle Cinder-Matches gefunden sind."
   },
   "machine": {
     "button": "GRS-Rechner",

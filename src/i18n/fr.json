@@ -42,8 +42,7 @@
     "reset_game": "Réinitialiser la partie",
     "select_case": "Sélectionnez un cas à relancer",
     "open_comms": "Ouvrir la communication",
-    "close_comms": "Fermer la communication",
-    "unlock_finder": "Débloquer ObjectsFinder"
+    "close_comms": "Fermer la communication"
   },
   "connecting_server": "Connexion au serveur",
   "connecting_server_dsc": "En attente de l'état de la partie. Aucune commande n'est possible tant que le serveur ne répond pas.",
@@ -83,10 +82,12 @@
   },
   "skip_case": "Valider :case sans terminer ses étapes ?",
   "skip_case_dsc": "Les étapes restantes seront sautées et le chronophone passera au cas suivant, ou à la fin de partie s'il s'agit du dernier.",
-  "finder": {
-    "unlocked": "ObjectsFinder débloqué",
-    "unlock": "Débloquer ObjectsFinder sans attendre Cinder ?",
-    "unlock_dsc": "Le plan s'affichera tout de suite sur la tablette ObjectsFinder, même si tous les matchs de Cinder ne sont pas trouvés. Il restera ouvert jusqu'à la réinitialisation de la partie."
+  "plan": {
+    "unlock": "Déverrouiller Plan",
+    "unlocked": "Plan déverrouillé",
+    "confirm": "Déverrouiller Plan sans attendre Cinder ?",
+    "confirm_dsc": "Le plan s'affichera tout de suite sur la tablette Plan, même si tous les matchs de Cinder ne sont pas trouvés. Il restera ouvert jusqu'à la réinitialisation de la partie.",
+    "hint": "Le Plan s'ouvre quand tous les matchs de Cinder sont trouvés."
   },
   "machine": {
     "button": "Machine GRS",

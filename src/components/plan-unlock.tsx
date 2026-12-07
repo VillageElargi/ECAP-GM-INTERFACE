@@ -1,4 +1,4 @@
-import { Colors, Spacing } from "@/constants/theme";
+import { BorderSize, Colors, RoundedSize, Spacing } from "@/constants/theme";
 import { useApp } from "@/context/useApp";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -6,16 +6,23 @@ import { StyleSheet, Text, View } from "react-native";
 import Button from "./ui/button";
 import Modal from "./ui/modal";
 
-// ObjectsFinder s'ouvre quand Cinder est terminé ; le Game Master peut l'ouvrir sans attendre.
-const FinderUnlock = () => {
+// Cas dont les codes se trouvent sur la tablette Plan (positions des objets).
+export const PLAN_CASE_ID = 3;
+
+// Plan s'ouvre quand Cinder est terminé ; le Game Master peut l'ouvrir sans attendre.
+const PlanUnlock = () => {
   const { t } = useTranslation();
-  const { cinderSolved, isCommandAvailable, unlockObjectsFinder } = useApp();
+  const { cinderSolved, currentCaseId, isCommandAvailable, unlockPlan } =
+    useApp();
   const [open, setOpen] = useState(false);
 
+  if (currentCaseId !== PLAN_CASE_ID) return null;
+
   return (
-    <>
+    <View style={styles.container}>
+      <Text style={styles.hint}>{t("plan.hint")}</Text>
       <Button
-        title={t(cinderSolved ? "finder.unlocked" : "actions.unlock_finder")}
+        title={t(cinderSolved ? "plan.unlocked" : "plan.unlock")}
         disabled={cinderSolved || !isCommandAvailable("cinder.solve")}
         onPress={() => setOpen(true)}
       />
@@ -27,8 +34,8 @@ const FinderUnlock = () => {
         small={true}
       >
         <View style={styles.content}>
-          <Text style={styles.title}>{t("finder.unlock")}</Text>
-          <Text style={styles.text}>{t("finder.unlock_dsc")}</Text>
+          <Text style={styles.title}>{t("plan.confirm")}</Text>
+          <Text style={styles.text}>{t("plan.confirm_dsc")}</Text>
           <View style={styles.buttonsContainer}>
             <Button title={t("actions.cancel")} onPress={() => setOpen(false)} />
             <Button
@@ -36,17 +43,35 @@ const FinderUnlock = () => {
               type="danger"
               onPress={() => {
                 setOpen(false);
-                unlockObjectsFinder();
+                unlockPlan();
               }}
             />
           </View>
         </View>
       </Modal>
-    </>
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
+  container: {
+    width: "100%",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    flexWrap: "wrap",
+    gap: Spacing.two,
+    padding: Spacing.two,
+    borderWidth: BorderSize,
+    borderColor: Colors.yellow,
+    borderRadius: RoundedSize,
+  },
+  hint: {
+    color: Colors.discrete_txt,
+    fontSize: 12,
+    fontWeight: 600,
+    flexShrink: 1,
+  },
   content: {
     flexDirection: "column",
     alignItems: "center",
@@ -71,4 +96,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default FinderUnlock;
+export default PlanUnlock;

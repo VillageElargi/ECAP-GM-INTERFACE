@@ -77,7 +77,7 @@ export type GameState = {
   version: number;
   phase: GamePhase;
   language: Language;
-  // Tous les matchs de Cinder trouvés : ObjectsFinder est déverrouillé.
+  // Tous les matchs de Cinder trouvés : Plan est déverrouillé.
   cinderSolved: boolean;
   currentCaseId: number | null;
   cases: GameCase[];

@@ -157,7 +157,7 @@ export const useAppState = () => {
     closeComms: () => void send("comms.close", {}),
 
     cinderSolved: game?.cinderSolved ?? false,
-    unlockObjectsFinder: () => void send("cinder.solve", {}),
+    unlockPlan: () => void send("cinder.solve", {}),
 
     sendDeviceAction: client.sendDeviceAction,
 

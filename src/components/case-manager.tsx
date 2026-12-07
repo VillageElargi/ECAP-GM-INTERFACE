@@ -8,7 +8,7 @@ import Button from "./ui/button";
 import CaseLaunchModal from "./case-launch-modal";
 import CaseManagerCodeModal from "./case-manager-code-modal";
 import CaseValidateModal from "./case-validate-modal";
-import FinderUnlock from "./finder-unlock";
+import PlanUnlock from "./plan-unlock";
 
 const COLUMNS = 3;
 const GAP = Spacing.two;
@@ -57,7 +57,6 @@ const CaseManager = () => {
               : `voice.${voiceStatus}`,
           )}
         </Text>
-        <FinderUnlock />
       </View>
 
       <CaseManagerCodeModal open={codesModal} setOpen={setCodesModal} />
@@ -137,6 +136,8 @@ const CaseManager = () => {
             )}
           </Pressable>
         ))}
+
+        <PlanUnlock />
       </View>
     </>
   );

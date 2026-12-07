@@ -30,9 +30,9 @@ export type AppContextValue = {
   openComms: () => void;
   closeComms: () => void;
 
-  // Tous les matchs de Cinder trouvés : ObjectsFinder est déverrouillé.
+  // Tous les matchs de Cinder trouvés : Plan est déverrouillé.
   cinderSolved: boolean;
-  unlockObjectsFinder: () => void;
+  unlockPlan: () => void;
 
   // Ordre à la machine du GRS ; résout le nombre de chronophones qui l'ont reçu.
   sendDeviceAction: (action: DeviceAction) => Promise<number>;
